@@ -18,7 +18,7 @@ const types = {
 
 const server = http.createServer(async (req, res) => {
   try {
-    const url = new URL(req.url || '/', `http://127.0.0.1:${port}`);
+    const url = new URL(req.url || '/', `http://0.0.0.0:${port}`);
     const pathname = decodeURIComponent(url.pathname);
     const clean = pathname.replace(/^\/+|\/+$/g, '');
     const rel = pathname.replace(/^\/+/, '');
