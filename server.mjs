@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 const port = Number(process.env.PORT || 4173);
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || '0.0.0.0';
 const contentPages = new Set([
   'about', 'how-to-play', 'pricing', 'privacy', 'terms', 'refund', 'contact',
   'ar', 'tr', 'fr', 'es', 'pt', 'ru', 'de', 'id',
