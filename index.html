@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d13">
+<title>WormAbsi.io - Free Online Worm Game | Play in Your Browser</title>
+<meta name="description" content="Play WormAbsi.io, a free multiplayer worm game in your browser. Grow your worm, collect sweets and power-ups, knock out rivals with headshots and climb the leaderboard. No download, works on phone and PC.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" as="image" type="image/webp" href="/logo/wormabsi-logo-1280.webp" imagesrcset="/logo/wormabsi-logo-640.webp 640w, /logo/wormabsi-logo-1280.webp 1280w, /logo/wormabsi-logo-2560.webp 2560w" imagesizes="280px">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/pt-sans/pt-sans-latin-400-normal.woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WormAbsi.io">
+<meta property="og:title" content="WormAbsi.io - Free Online Worm Game | Play in Your Browser">
+<meta property="og:description" content="Play WormAbsi.io, a free multiplayer worm game in your browser. Grow your worm, collect sweets and power-ups, knock out rivals with headshots and climb the leaderboard. No download, works on phone and PC.">
+<meta property="og:image" content="/og.png">
+<script>
+  (function () {
+    var root = document.documentElement, touch = matchMedia('(hover: none) and (pointer: coarse)');
+    function pick() {
+      var w = innerWidth, h = innerHeight, wide = w >= h, small = Math.min(w, h), ui;
+      if (touch.matches) ui = small < 600 ? (wide ? 'phone-l' : 'phone-p') : (wide ? 'tablet-l' : 'tablet-p');
+      else if (w >= 900 && h >= 500) ui = 'pc';
+      else if (wide && h < 500) ui = 'phone-l';
+      else ui = w >= 700 ? 'tablet-p' : 'phone-p';
+      if (root.getAttribute('data-ui') !== ui) root.setAttribute('data-ui', ui);
+    }
+    pick();
+    addEventListener('resize', pick);
+    if (touch.addEventListener) touch.addEventListener('change', pick);
+    var acct = 'out';
+    try { if (localStorage.getItem('wa_token') && localStorage.getItem('wa_in') === '1') acct = 'in'; } catch (e) {}
+    root.setAttribute('data-acct', acct);
+    var lang = '';
+    try { lang = localStorage.getItem('wa_lang') || ''; } catch (e) {}
+    if (lang !== 'en' && lang !== 'ar') lang = /^ar\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ar' : 'en';
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (lang === 'ar') root.classList.add('t-wait');
+  })();
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
